@@ -1,0 +1,18 @@
+# Chaves e configurações só desta máquina
+.env
+
+# Ambiente virtual: cada pessoa cria o seu a partir do requirements.txt
+.venv/
+
+# Arquivo original da Câmara: traz nomes e CPFs
+data/bruto/
+
+# Temporários do Python, dos testes e do Jupyter
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Temporários do Quarto e a página pronta (o GitHub gera de novo a cada push)
+.quarto/
+_site/
