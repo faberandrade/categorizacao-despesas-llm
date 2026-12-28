@@ -1,0 +1,22 @@
+# Versões fixadas com "==": quem instalar amanhã recebe o mesmo que eu usei hoje.
+# Python 3.12
+
+# Análise de dados
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+tabulate==0.10.0
+
+# LLM local (o chatlas conversa com o Ollama por meio da biblioteca openai)
+chatlas==0.24.0
+openai==3.76.1
+pydantic==2.14.4
+python-dotenv==1.2.5
+
+# Relatório e página
+jupyter==1.1.1
+quarto-cli==1.11.10
+
+# Testes e revisão do código
+pytest==9.2.0
+ruff==0.17.8
