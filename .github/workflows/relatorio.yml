@@ -1,0 +1,28 @@
+name: Relatório
+
+# QUANDO rodar: a cada push na main e em todo pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# O QUE fazer
+jobs:
+  gerar:
+    # Um computador limpo, com o mesmo sistema da minha máquina
+    runs-on: ubuntu-24.04
+    steps:
+      # "uses" chama uma ação pronta; "run" executa um comando de terminal
+      - name: Copiar o repositório
+        uses: actions/checkout@v7
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar as bibliotecas
+        run: pip install -r requirements.txt
+
+      - name: Gerar o relatório
+        run: quarto render reports
