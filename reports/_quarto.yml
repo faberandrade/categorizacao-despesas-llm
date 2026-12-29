@@ -1,0 +1,9 @@
+# O Quarto procura um arquivo com este nome exato, com "_" no começo.
+project:
+  type: website     # gera uma página de internet, na pasta _site
+
+lang: pt-BR         # textos automáticos em português
+
+format:
+  html:
+    toc: true       # mostra um índice ao lado do texto

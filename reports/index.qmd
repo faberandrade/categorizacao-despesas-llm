@@ -1,0 +1,23 @@
+---
+title: "Categorização de despesas: LLM ou modelo clássico?"
+author: "Faber de Castro Andrade"
+---
+
+Projeto em andamento. O GitHub refaz esta página a cada `git push`.
+
+## Pergunta de pesquisa
+
+Um LLM sem nenhum treino descobre a categoria de uma despesa, pelo nome do fornecedor, tão bem quanto um modelo clássico treinado com milhares de exemplos? E a que custo?
+
+## Sobre esta versão
+
+```{python}
+#| echo: false
+# A linha acima esconde o código na página: aparece só o resultado.
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+# O computador do GitHub usa outro fuso, então peço a hora de Brasília.
+agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+print(f"Relatório gerado em {agora:%d/%m/%Y} às {agora:%H:%M}, horário de Brasília.")
+```
