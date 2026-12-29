@@ -26,3 +26,27 @@ jobs:
 
       - name: Gerar o relatório
         run: quarto render reports
+
+      # Guarda a página pronta antes que este computador seja descartado
+      - name: Guardar a página
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: reports/_site
+
+  publicar:
+    # Só começa se "gerar" der certo, e nunca em pull request
+    needs: gerar
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    # Autoriza este job, e só ele, a publicar no Pages
+    permissions:
+      pages: write
+      id-token: write
+    # Mostra o endereço da página na aba Actions
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@v5
