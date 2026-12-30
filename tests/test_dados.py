@@ -41,7 +41,7 @@ def test_empresas_conhecidas():
     categoria = EMPRESAS.set_index("cnpj_raiz")["categoria"]
     assert categoria["09967852"] == "Hospedagem"  # hotéis Accor
     assert categoria["16670085"] == "Locação de veículos"  # Localiza
-    assert categoria["17895646"] == "Combustíveis"  # Uber
+    assert categoria["17895646"] == "Táxi, pedágio e estacionamento"  # Uber
     assert categoria["02012862"] == "Outras"  # TAM, passagens aéreas
     
 # --- As funções fazem o que prometem? (exemplos inventados, só para o teste) ---
