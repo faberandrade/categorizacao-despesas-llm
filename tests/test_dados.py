@@ -36,7 +36,14 @@ def test_so_as_oito_categorias():
 def test_nenhuma_celula_vazia():
     assert EMPRESAS.isna().sum().sum() == 0
 
-
+def test_empresas_conhecidas():
+    # Usa o cnpj_raiz como endereço de cada linha, como a primeira coluna do PROCV.
+    categoria = EMPRESAS.set_index("cnpj_raiz")["categoria"]
+    assert categoria["09967852"] == "Hospedagem"  # hotéis Accor
+    assert categoria["16670085"] == "Locação de veículos"  # Localiza
+    assert categoria["17895646"] == "Táxi, pedágio e estacionamento"  # Uber
+    assert categoria["02012862"] == "Outras"  # TAM, passagens aéreas
+    
 # --- As funções fazem o que prometem? (exemplos inventados, só para o teste) ---
 
 
