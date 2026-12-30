@@ -1,4 +1,4 @@
-"""Prepara as notas da cota parlamentar: tira o que não serve e protege CPFs.
+"""Transforma as notas da cota parlamentar em uma tabela com uma linha por empresa.
 
 Uso, na pasta do projeto:  python src/preparar_dados.py
 """
@@ -11,6 +11,7 @@ import pandas as pd
 
 PROJETO = Path(__file__).resolve().parent.parent
 ARQUIVO = PROJETO / "data" / "bruto" / "Ano-2025.csv.zip"
+SAIDA = PROJETO / "data" / "empresas.csv"
 
 # Das 32 colunas, leio só 5. Nomes de deputados e passageiros ficam de fora.
 COLUNAS = [
@@ -60,6 +61,36 @@ def limpar_nomes(nomes):
     return nomes.str.strip(" -:").str.upper()
 
 
+# Nome oficial da categoria e o nome curto. O que não está aqui vira "Outras".
+CATEGORIAS = {
+    "COMBUSTÍVEIS E LUBRIFICANTES.": "Combustíveis",
+    "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.": "Divulgação",
+    "FORNECIMENTO DE ALIMENTAÇÃO DO PARLAMENTAR": "Alimentação",
+    "HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.": "Hospedagem",
+    "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR": "Escritório",
+    "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": "Locação de veículos",
+    "SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO": "Táxi, pedágio e estacionamento",
+}
+
+
+def mais_comum(valores):
+    """Devolve o valor mais frequente. No empate, o primeiro em ordem alfabética."""
+    return valores.mode()[0]
+
+
+def uma_linha_por_empresa(notas):
+    """Junta todas as notas de cada empresa em uma linha só."""
+    empresas = notas.groupby("cnpj_raiz").agg(
+        fornecedor=("fornecedor", mais_comum),
+        categoria=("categoria", mais_comum),
+        notas=("vlrDocumento", "size"),  # quantas notas
+        valor_mediano=("vlrDocumento", "median"),  # o valor do meio
+        valor_medio=("vlrDocumento", "mean"),  # a média
+        tipo_documento=("indTipoDocumento", mais_comum),
+    )
+    return empresas.reset_index()  # devolve o cnpj_raiz para uma coluna
+
+
 def main():
     notas = ler_notas()
     print("Notas no arquivo:", len(notas))
@@ -76,7 +107,11 @@ def main():
     notas["fornecedor"] = limpar_nomes(notas["txtFornecedor"])
     sobrou = notas["fornecedor"].str.contains(DOCUMENTO).sum()
     print("Notas com documento no nome depois da limpeza:", sobrou)
-
+    notas["categoria"] = notas["txtDescricao"].map(CATEGORIAS).fillna("Outras")
+    empresas = uma_linha_por_empresa(notas)
+    empresas.to_csv(SAIDA, index=False, float_format="%.2f")
+    print("Linhas em data/empresas.csv:", len(empresas))
+    print(empresas["categoria"].value_counts())
 
 if __name__ == "__main__":
     main()
