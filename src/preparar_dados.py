@@ -3,6 +3,8 @@
 Uso, na pasta do projeto:  python src/preparar_dados.py
 """
 
+import html
+
 from pathlib import Path
 
 import pandas as pd
@@ -52,6 +54,7 @@ def so_empresas(notas):
 
 def limpar_nomes(nomes):
     """Apaga CPFs e CNPJs de dentro dos nomes e padroniza a escrita."""
+    nomes = nomes.map(html.unescape)  # &amp; vira &
     nomes = nomes.str.replace(DOCUMENTO, "", regex=True)
     nomes = nomes.str.replace(r"\s+", " ", regex=True)  # vários espaços viram um
     return nomes.str.strip(" -:").str.upper()
