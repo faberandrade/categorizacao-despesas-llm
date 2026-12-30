@@ -23,6 +23,10 @@ jobs:
 
       - name: Instalar as bibliotecas
         run: pip install -r requirements.txt
+        
+      # Se um teste falhar, o job para aqui: nada é gerado nem publicado
+      - name: Rodar os testes
+        run: pytest
 
       - name: Gerar o relatório
         run: quarto render reports
